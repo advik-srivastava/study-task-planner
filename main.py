@@ -14,7 +14,9 @@ def load_tasks():
         with open(FILE_NAME, "r", newline="", encoding="utf-8") as file:
             reader = csv.DictReader(file)
             for row in reader:
-                tasks.append(row)
+                # Skip rows that were damaged by hand-editing the file.
+                if valid_date(row["deadline"]) and row["difficulty"] in ("1", "2", "3"):
+                    tasks.append(row)
     except FileNotFoundError:
         pass  # The file will be created when the first task is saved.
     return tasks
@@ -99,11 +101,12 @@ def show_priority(tasks):
         print("There are no pending tasks.")
         return
 
-    # Compare two tasks and move the higher score to the front.
+    # Bubble sort: compare neighbours and move the higher score forward.
+    # Equal scores are never swapped, so they keep their original order.
     for i in range(len(pending)):
-        for j in range(i + 1, len(pending)):
-            if task_score(pending[j]) > task_score(pending[i]):
-                pending[i], pending[j] = pending[j], pending[i]
+        for j in range(len(pending) - 1 - i):
+            if task_score(pending[j + 1]) > task_score(pending[j]):
+                pending[j], pending[j + 1] = pending[j + 1], pending[j]
 
     print("\nTasks to study first (highest score first):")
     for task in pending:
@@ -123,6 +126,9 @@ def mark_completed(tasks):
     index = int(number) - 1
     if index < 0 or index >= len(tasks):
         print("Task number not found.")
+        return
+    if tasks[index]["status"] == "Done":
+        print("This task is already completed.")
         return
     tasks[index]["status"] = "Done"
     save_tasks(tasks)

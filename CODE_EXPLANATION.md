@@ -6,7 +6,7 @@ This project is intentionally written in beginner Python, mostly one small funct
 
 | Function | What it does |
 |---|---|
-| `load_tasks()` | Opens `tasks.csv` and loads each row into a list of dictionaries. |
+| `load_tasks()` | Opens `tasks.csv` and loads each valid row into a list of dictionaries (damaged rows are skipped). |
 | `save_tasks(tasks)` | Saves the list to `tasks.csv`. |
 | `valid_date(text)` | Checks whether the deadline is a real date in YYYY-MM-DD format. |
 | `days_left(task)` | Subtracts today's date from the task's deadline. |
@@ -14,7 +14,7 @@ This project is intentionally written in beginner Python, mostly one small funct
 | `task_score(task)` | Calculates one task's priority using its deadline. |
 | `show_tasks(tasks)` | Displays the numbered task list. |
 | `add_task(tasks)` | Reads input, checks it, creates a dictionary, and saves. |
-| `show_priority(tasks)` | Takes only pending tasks and puts higher scores first using two loops. |
+| `show_priority(tasks)` | Takes only pending tasks and puts higher scores first using a bubble sort (two loops). |
 | `mark_completed(tasks)` | Changes a task's status to Done and saves it. |
 | `show_summary(tasks)` | Counts total, pending, done, and pending tasks by subject. |
 | `main()` | Displays menu repeatedly until the user selects Exit. |
@@ -28,7 +28,9 @@ This project is intentionally written in beginner Python, mostly one small funct
 
 ## Why do we use two loops in priority?
 
-The first loop chooses one position. The second checks later tasks. If a later task has a higher score, the tasks exchange positions. At the end, highest scores appear first. This simple comparison sorting is appropriate for a small list.
+This is a bubble sort. The inner loop compares each task with its neighbour; if the next task has a higher score, the two swap places. After each pass of the outer loop, the lowest remaining score has moved to the end, so the inner loop can stop one place earlier. At the end, highest scores appear first.
+
+Tasks with equal scores are never swapped, so they stay in the order they were added. This simple sort is fine for a small list of student tasks.
 
 ## Questions each student should be able to answer
 
@@ -41,7 +43,7 @@ The first loop chooses one position. The second checks later tasks. If a later t
 7. Why is a priority score a computational feature instead of only data storage?
 8. What happens if the user enters a nonexistent date like 2026-02-30?
 9. How would you change urgency so that due within 5 days gets 2 points?
-10. What happens if two pending tasks have the same score?
+10. What happens if two pending tasks have the same score? (They keep the order they were added in, because equal scores are never swapped.)
 
 ## Practice modifications (do yourselves)
 

@@ -24,7 +24,7 @@ Bennett University · Computational Thinking and Programming (2026CSAE100) · Ba
 5. **Show summary**: completed vs pending, and pending tasks per subject.
 6. **Exit**
 
-Tasks are saved in `tasks.csv`, so nothing is lost between runs.
+Tasks are saved in `tasks.csv`, so nothing is lost between runs. The file starts empty, so the planner shows only the tasks you add.
 
 ## How priority works
 
@@ -36,7 +36,7 @@ Tasks are saved in `tasks.csv`, so nothing is lost between runs.
 | 2–3 | 2 |
 | 4 or more | 1 |
 
-Difficulty is 1 (easy), 2 (medium) or 3 (hard). A hard task due tomorrow scores **3 + 3 = 6**, the highest possible. Two `for` loops then order the pending tasks from highest score to lowest. Tasks with equal scores keep their original order.
+Difficulty is 1 (easy), 2 (medium) or 3 (hard). A hard task due tomorrow scores **3 + 3 = 6**, the highest possible. A bubble sort (two `for` loops comparing neighbouring tasks) then orders the pending tasks from highest score to lowest. Tasks with equal scores are never swapped, so they keep their original order.
 
 ## Run it
 
@@ -65,7 +65,7 @@ Variables and data types, conditions (`if / elif / else`), `while` and `for` loo
 | File | Purpose |
 |---|---|
 | `main.py` | The complete program |
-| `tasks.csv` | Sample saved tasks |
+| `tasks.csv` | Saved tasks (starts empty) |
 | `test_basic.py` | Six basic tests of the priority score and date validation |
 | `DEMO_OUTPUT.txt` | Text output from a full demo run |
 | `PROJECT_PROPOSAL.md` | Project proposal |
