@@ -1,0 +1,153 @@
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task completed
+5. Show summary
+6. Exit
+Choose 1-6: 1
+Task name: Prepare CTP presentation slides
+Subject: CTP
+Deadline (YYYY-MM-DD): 2026-12-02
+Difficulty (1=Easy, 2=Medium, 3=Hard): 3
+Task added successfully!
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task completed
+5. Show summary
+6. Exit
+Choose 1-6: 2
+1 . Complete Python exercise | CTP | Due: 2026-12-01 | Pending
+2 . Revise calculus chapter | Mathematics | Due: 2026-12-03 | Pending
+3 . Prepare physics notes | Physics | Due: 2026-12-10 | Pending
+4 . Finish digital design worksheet | Digital Design | Due: 2026-12-04 | Done
+5 . Prepare CTP presentation slides | CTP | Due: 2026-12-02 | Pending
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task completed
+5. Show summary
+6. Exit
+Choose 1-6: 6
+Thank you! Goodbye.
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task completed
+5. Show summary
+6. Exit
+Choose 1-6: 3
+
+Tasks to study first (highest score first):
+Complete Python exercise | CTP | Priority: 6 | Days left: 1
+Prepare CTP presentation slides | CTP | Priority: 5 | Days left: 2
+Revise calculus chapter | Mathematics | Priority: 4 | Days left: 3
+Prepare physics notes | Physics | Priority: 2 | Days left: 10
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task completed
+5. Show summary
+6. Exit
+Choose 1-6: 6
+Thank you! Goodbye.
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task completed
+5. Show summary
+6. Exit
+Choose 1-6: 4
+1 . Complete Python exercise | CTP | Due: 2026-12-01 | Pending
+2 . Revise calculus chapter | Mathematics | Due: 2026-12-03 | Pending
+3 . Prepare physics notes | Physics | Due: 2026-12-10 | Pending
+4 . Finish digital design worksheet | Digital Design | Due: 2026-12-04 | Done
+5 . Prepare CTP presentation slides | CTP | Due: 2026-12-02 | Pending
+Enter task number to mark completed: 1
+Task marked as completed!
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task completed
+5. Show summary
+6. Exit
+Choose 1-6: 5
+Total tasks: 5
+Completed: 2
+Pending: 3
+Pending tasks by subject:
+- Mathematics : 1
+- Physics : 1
+- CTP : 1
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task completed
+5. Show summary
+6. Exit
+Choose 1-6: 6
+Thank you! Goodbye.
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task completed
+5. Show summary
+6. Exit
+Choose 1-6: 1
+Task name: Lab record
+Subject: CTP
+Deadline (YYYY-MM-DD): 2026-02-30
+Difficulty (1=Easy, 2=Medium, 3=Hard): 2
+Invalid date. Use YYYY-MM-DD, for example 2026-11-25.
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task completed
+5. Show summary
+6. Exit
+Choose 1-6: 1
+Task name: 
+Subject: CTP
+Deadline (YYYY-MM-DD): 2026-12-05
+Difficulty (1=Easy, 2=Medium, 3=Hard): 5
+Task name and subject cannot be empty.
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task completed
+5. Show summary
+6. Exit
+Choose 1-6: 9
+Invalid menu choice. Enter 1 to 6.
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task completed
+5. Show summary
+6. Exit
+Choose 1-6: 6
+Thank you! Goodbye.
