@@ -1,68 +1,52 @@
 # Understanding the Code
 
-The program uses only what we learned in the CTP lectures: variables, `if / elif / else`, `while` and `for` loops, lists, dictionaries, functions with parameters, `try / except`, and `sorted()` with `key=`.
+This project is intentionally written in beginner Python, mostly one small function per feature.
 
 ## Functions in `main.py`
 
-| Function | Who | What it does |
-|---|---|---|
-| `main()` | Advik | Starts with an empty task list and shows the menu again and again until the user picks 6. |
-| `add_task(tasks)` | Advik | Asks for name, subject, days left and difficulty, then adds a task dictionary to the list. |
-| `show_tasks(tasks)` | Advik | Prints every task with a number in front of it. |
-| `get_number(message, low, high)` | Yuvraj | Keeps asking until the user types a whole number in the allowed range. Uses `try / except ValueError`. |
-| `mark_completed(tasks)` | Yuvraj | Shows the list, asks for a task number and changes that task's status to Done. |
-| `get_urgency(days_left)` | Aarunya | Returns 3 if due in 1 day or less, 2 if due in 2–3 days, otherwise 1. |
-| `get_priority(task)` | Aarunya | Returns urgency + difficulty. |
-| `show_priority(tasks)` | Aarunya | Keeps only pending tasks and sorts them from highest priority to lowest. |
-| `show_summary(tasks)` | Tarush | Counts done and pending tasks, and pending tasks per subject using a dictionary. |
-
-`test_basic.py` (Tarush) checks the urgency boundaries, the highest and lowest priority, and the sorting order.
-
-## How one task is stored
-
-Each task is a dictionary. All tasks are kept in one list called `tasks`.
-
-```python
-{"title": "Python exercise", "subject": "CTP", "days_left": 1, "difficulty": 3, "status": "Pending"}
-```
+| Function | What it does |
+|---|---|
+| `load_tasks()` | Opens `tasks.csv` and loads each valid row into a list of dictionaries (damaged rows are skipped). |
+| `save_tasks(tasks)` | Saves the list to `tasks.csv`. |
+| `valid_date(text)` | Checks whether the deadline is a real date in YYYY-MM-DD format. |
+| `days_left(task)` | Subtracts today's date from the task's deadline. |
+| `priority_points(days, difficulty)` | Adds urgency points and difficulty points. |
+| `task_score(task)` | Calculates one task's priority using its deadline. |
+| `show_tasks(tasks)` | Displays the numbered task list. |
+| `add_task(tasks)` | Reads input, checks it, creates a dictionary, and saves. |
+| `show_priority(tasks)` | Takes only pending tasks and puts higher scores first using a bubble sort (two loops). |
+| `mark_completed(tasks)` | Changes a task's status to Done and saves it. |
+| `show_summary(tasks)` | Counts total, pending, done, and pending tasks by subject. |
+| `main()` | Displays menu repeatedly until the user selects Exit. |
 
 ## One sample calculation
 
-- Python exercise due tomorrow: `days_left = 1`, so urgency = `3`.
-- Difficulty: hard = `3`.
-- Priority = `3 + 3 = 6`, the highest possible. It goes to the top of the list.
+- Homework deadline: tomorrow, so `days = 1`.
+- Difficulty: Hard = `3`.
+- Urgency: `3` because deadline is within one day.
+- Final priority: `3 + 3 = 6`.
 
-## How the priority list is ordered
+## Why do we use two loops in priority?
 
-```python
-ordered = sorted(pending, key=get_priority, reverse=True)
-```
+This is a bubble sort. The inner loop compares each task with its neighbour; if the next task has a higher score, the two swap places. After each pass of the outer loop, the lowest remaining score has moved to the end, so the inner loop can stop one place earlier. At the end, highest scores appear first.
 
-`sorted()` calls `get_priority` on every task and orders them by that number. `reverse=True` puts the biggest number first. Tasks with the same priority stay in the order they were added.
-
-## Why `get_number` uses `while True` and `try / except`
-
-`int(input(...))` crashes with a `ValueError` if the user types letters. The `try / except` catches that and asks again. The `while True` loop only ends when `return` sends back a number in the allowed range.
-
-## Note: tasks are not saved to a file
-
-Tasks are kept in a list while the program runs and are cleared when it closes. Saving to a file was left out to keep the program within what the course covered. It is listed as a future improvement.
+Tasks with equal scores are never swapped, so they stay in the order they were added. This simple sort is fine for a small list of student tasks.
 
 ## Questions each student should be able to answer
 
-1. What is a list? How do we store task dictionaries in it?
-2. What is a dictionary? Which five keys does each task have?
-3. Why does `main()` use a `while True` loop, and how does it stop?
-4. What does `if / elif / else` do in the menu?
-5. What does `try / except ValueError` do in `get_number`?
-6. Why do we pass `tasks` into each function as a parameter?
-7. Why is the priority score a computational feature, not just data storage?
-8. How would you change urgency so that due within 5 days gets 2 points?
-9. What does `key=get_priority` mean in `sorted()`? What does `reverse=True` do?
-10. What happens if two pending tasks have the same score? (They keep the order they were added in.)
+1. What is a `list`? How do we store task dictionaries in a list?
+2. What is a `dictionary`? Which keys does each task have?
+3. Why do we use a `while True` loop in `main()`?
+4. What does `if / elif / else` do?
+5. What does `try/except ValueError` do in date validation?
+6. Why do we need `save_tasks()` after changing tasks?
+7. Why is a priority score a computational feature instead of only data storage?
+8. What happens if the user enters a nonexistent date like 2026-02-30?
+9. How would you change urgency so that due within 5 days gets 2 points?
+10. What happens if two pending tasks have the same score? (They keep the order they were added in, because equal scores are never swapped.)
 
 ## Practice modifications (do yourselves)
 
 - Add a menu option to show only completed tasks.
 - Change the high-urgency window from 1 day to 2 days.
-- Add a menu option to delete a task.
+- Count and print how many overdue tasks are still pending.

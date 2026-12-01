@@ -1,143 +1,170 @@
-# Student Study Task Planner
-# CTP Project - Bennett University (2026CSAE100)
-# Tells a student which task to study first.
-# Priority = urgency + difficulty
+"""Basic Python mini project: Student Study Task Planner.
+Run: python main.py
+"""
+
+import csv
+from datetime import datetime, date
+
+FILE_NAME = "tasks.csv"
 
 
-def get_number(message, low, high):
-    """Keep asking until the user types a whole number from low to high."""
-    while True:
-        try:
-            number = int(input(message))
-            if number >= low and number <= high:
-                return number
-            print("Please enter a number from", low, "to", high)
-        except ValueError:
-            print("That is not a number. Try again.")
+def load_tasks():
+    tasks = []
+    try:
+        with open(FILE_NAME, "r", newline="", encoding="utf-8") as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                # Skip rows that were damaged by hand-editing the file.
+                if valid_date(row["deadline"]) and row["difficulty"] in ("1", "2", "3"):
+                    tasks.append(row)
+    except FileNotFoundError:
+        pass  # The file will be created when the first task is saved.
+    return tasks
 
 
-def get_urgency(days_left):
-    """Return 3, 2 or 1 depending on how soon the task is due."""
-    if days_left <= 1:
-        return 3
-    elif days_left <= 3:
-        return 2
+def save_tasks(tasks):
+    with open(FILE_NAME, "w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow(["title", "subject", "deadline", "difficulty", "status"])
+        for task in tasks:
+            writer.writerow([task["title"], task["subject"],
+                             task["deadline"], task["difficulty"], task["status"]])
+
+
+def valid_date(text):
+    if len(text) != 10 or text[4] != "-" or text[7] != "-":
+        return False
+    try:
+        datetime.strptime(text, "%Y-%m-%d")
+        return True
+    except ValueError:
+        return False
+
+
+def days_left(task):
+    deadline = datetime.strptime(task["deadline"], "%Y-%m-%d").date()
+    return (deadline - date.today()).days
+
+
+def priority_points(days, difficulty):
+    # More urgent or more difficult work gets a higher score.
+    if days <= 1:
+        urgency = 3
+    elif days <= 3:
+        urgency = 2
     else:
-        return 1
+        urgency = 1
+    return urgency + difficulty
 
 
-def get_priority(task):
-    """Priority = urgency + difficulty. Highest is 6, lowest is 2."""
-    return get_urgency(task["days_left"]) + task["difficulty"]
-
-
-def add_task(tasks):
-    """Ask for a new task and add it to the list."""
-    title = input("Task name: ").strip()
-    subject = input("Subject: ").strip()
-    if title == "" or subject == "":
-        print("Task name and subject cannot be empty.")
-        return
-
-    days_left = get_number("Days left until deadline (0-365): ", 0, 365)
-    difficulty = get_number("Difficulty (1 = easy, 2 = medium, 3 = hard): ", 1, 3)
-
-    task = {
-        "title": title,
-        "subject": subject,
-        "days_left": days_left,
-        "difficulty": difficulty,
-        "status": "Pending",
-    }
-    tasks.append(task)
-    print("Task added!")
+def task_score(task):
+    return priority_points(days_left(task), int(task["difficulty"]))
 
 
 def show_tasks(tasks):
-    """Print every task with a number in front of it."""
     if len(tasks) == 0:
-        print("No tasks yet.")
+        print("No tasks found.")
         return
-
-    number = 1
-    for task in tasks:
+    for number, task in enumerate(tasks, 1):
         print(number, ".", task["title"], "|", task["subject"],
-              "| Days left:", task["days_left"],
-              "| Difficulty:", task["difficulty"], "|", task["status"])
-        number = number + 1
+              "| Due:", task["deadline"], "|", task["status"])
+
+
+def add_task(tasks):
+    title = input("Task name: ").strip()
+    subject = input("Subject: ").strip()
+    deadline = input("Deadline (YYYY-MM-DD): ").strip()
+    difficulty = input("Difficulty (1=Easy, 2=Medium, 3=Hard): ").strip()
+
+    if title == "" or subject == "":
+        print("Task name and subject cannot be empty.")
+    elif not valid_date(deadline):
+        print("Invalid date. Use YYYY-MM-DD, for example 2026-11-25.")
+    elif difficulty not in ("1", "2", "3"):
+        print("Difficulty must be 1, 2 or 3.")
+    else:
+        task = {"title": title, "subject": subject,
+                "deadline": deadline, "difficulty": difficulty,
+                "status": "Pending"}
+        tasks.append(task)
+        save_tasks(tasks)
+        print("Task added successfully!")
 
 
 def show_priority(tasks):
-    """Print pending tasks from highest priority to lowest."""
     pending = []
     for task in tasks:
         if task["status"] == "Pending":
             pending.append(task)
 
     if len(pending) == 0:
-        print("No pending tasks.")
+        print("There are no pending tasks.")
         return
 
-    # sorted() puts the highest priority first.
-    # Tasks with the same priority stay in the order they were added.
-    ordered = sorted(pending, key=get_priority, reverse=True)
+    # Bubble sort: compare neighbours and move the higher score forward.
+    # Equal scores are never swapped, so they keep their original order.
+    for i in range(len(pending)):
+        for j in range(len(pending) - 1 - i):
+            if task_score(pending[j + 1]) > task_score(pending[j]):
+                pending[j], pending[j + 1] = pending[j + 1], pending[j]
 
-    print("Study in this order:")
-    for task in ordered:
-        print("-", task["title"], "| Priority:", get_priority(task),
-              "| Days left:", task["days_left"])
+    print("\nTasks to study first (highest score first):")
+    for task in pending:
+        print(task["title"], "|", task["subject"],
+              "| Priority:", task_score(task),
+              "| Days left:", days_left(task))
 
 
 def mark_completed(tasks):
-    """Mark one task as Done."""
-    if len(tasks) == 0:
-        print("No tasks yet.")
-        return
-
     show_tasks(tasks)
-    number = get_number("Task number to mark as done: ", 1, len(tasks))
-    task = tasks[number - 1]
-
-    if task["status"] == "Done":
-        print("This task is already done.")
-    else:
-        task["status"] = "Done"
-        print("Task marked as done!")
+    if len(tasks) == 0:
+        return
+    number = input("Enter task number to mark completed: ").strip()
+    if not number.isdigit():
+        print("Please enter a valid task number.")
+        return
+    index = int(number) - 1
+    if index < 0 or index >= len(tasks):
+        print("Task number not found.")
+        return
+    if tasks[index]["status"] == "Done":
+        print("This task is already completed.")
+        return
+    tasks[index]["status"] = "Done"
+    save_tasks(tasks)
+    print("Task marked as completed!")
 
 
 def show_summary(tasks):
-    """Count done and pending tasks, and pending tasks per subject."""
     done = 0
-    pending_by_subject = {}
-
+    pending = 0
+    by_subject = {}
     for task in tasks:
         if task["status"] == "Done":
-            done = done + 1
+            done += 1
         else:
+            pending += 1
             subject = task["subject"]
-            if subject in pending_by_subject:
-                pending_by_subject[subject] = pending_by_subject[subject] + 1
-            else:
-                pending_by_subject[subject] = 1
+            if subject not in by_subject:
+                by_subject[subject] = 0
+            by_subject[subject] += 1
 
     print("Total tasks:", len(tasks))
-    print("Done:", done)
-    print("Pending:", len(tasks) - done)
-    for subject, count in pending_by_subject.items():
-        print("-", subject, ":", count, "pending")
+    print("Completed:", done)
+    print("Pending:", pending)
+    print("Pending tasks by subject:")
+    for subject in by_subject:
+        print("-", subject, ":", by_subject[subject])
 
 
 def main():
-    """Show the menu again and again until the user exits."""
-    tasks = []
-
+    tasks = load_tasks()
     while True:
-        print()
-        print("=== STUDENT STUDY TASK PLANNER ===")
+        print("\n=== STUDENT STUDY TASK PLANNER ===")
         print("1. Add task")
         print("2. View all tasks")
         print("3. Show priority list")
-        print("4. Mark task as done")
+        print("4. Mark task completed")
         print("5. Show summary")
         print("6. Exit")
         choice = input("Choose 1-6: ").strip()
@@ -153,10 +180,10 @@ def main():
         elif choice == "5":
             show_summary(tasks)
         elif choice == "6":
-            print("Goodbye! Keep studying.")
+            print("Thank you! Goodbye.")
             break
         else:
-            print("Invalid choice. Enter a number from 1 to 6.")
+            print("Invalid menu choice. Enter 1 to 6.")
 
 
 if __name__ == "__main__":
