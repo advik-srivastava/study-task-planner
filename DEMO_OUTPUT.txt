@@ -3,151 +3,181 @@
 1. Add task
 2. View all tasks
 3. Show priority list
-4. Mark task completed
+4. Mark task as done
 5. Show summary
 6. Exit
 Choose 1-6: 1
-Task name: Prepare CTP presentation slides
+Task name: Python exercise
 Subject: CTP
-Deadline (YYYY-MM-DD): 2026-12-02
-Difficulty (1=Easy, 2=Medium, 3=Hard): 3
-Task added successfully!
+Days left until deadline (0-365): 1
+Difficulty (1 = easy, 2 = medium, 3 = hard): 3
+Task added!
 
 === STUDENT STUDY TASK PLANNER ===
 1. Add task
 2. View all tasks
 3. Show priority list
-4. Mark task completed
+4. Mark task as done
+5. Show summary
+6. Exit
+Choose 1-6: 1
+Task name: Calculus revision
+Subject: Maths
+Days left until deadline (0-365): 3
+Difficulty (1 = easy, 2 = medium, 3 = hard): 2
+Task added!
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task as done
+5. Show summary
+6. Exit
+Choose 1-6: 1
+Task name: Physics notes
+Subject: Physics
+Days left until deadline (0-365): 10
+Difficulty (1 = easy, 2 = medium, 3 = hard): 1
+Task added!
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task as done
+5. Show summary
+6. Exit
+Choose 1-6: 1
+Task name: CTP slides
+Subject: CTP
+Days left until deadline (0-365): 2
+Difficulty (1 = easy, 2 = medium, 3 = hard): 3
+Task added!
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task as done
 5. Show summary
 6. Exit
 Choose 1-6: 2
-1 . Complete Python exercise | CTP | Due: 2026-12-01 | Pending
-2 . Revise calculus chapter | Mathematics | Due: 2026-12-03 | Pending
-3 . Prepare physics notes | Physics | Due: 2026-12-10 | Pending
-4 . Finish digital design worksheet | Digital Design | Due: 2026-12-04 | Done
-5 . Prepare CTP presentation slides | CTP | Due: 2026-12-02 | Pending
+1 . Python exercise | CTP | Days left: 1 | Difficulty: 3 | Pending
+2 . Calculus revision | Maths | Days left: 3 | Difficulty: 2 | Pending
+3 . Physics notes | Physics | Days left: 10 | Difficulty: 1 | Pending
+4 . CTP slides | CTP | Days left: 2 | Difficulty: 3 | Pending
 
 === STUDENT STUDY TASK PLANNER ===
 1. Add task
 2. View all tasks
 3. Show priority list
-4. Mark task completed
-5. Show summary
-6. Exit
-Choose 1-6: 6
-Thank you! Goodbye.
-
-=== STUDENT STUDY TASK PLANNER ===
-1. Add task
-2. View all tasks
-3. Show priority list
-4. Mark task completed
+4. Mark task as done
 5. Show summary
 6. Exit
 Choose 1-6: 3
-
-Tasks to study first (highest score first):
-Complete Python exercise | CTP | Priority: 6 | Days left: 1
-Prepare CTP presentation slides | CTP | Priority: 5 | Days left: 2
-Revise calculus chapter | Mathematics | Priority: 4 | Days left: 3
-Prepare physics notes | Physics | Priority: 2 | Days left: 10
-
-=== STUDENT STUDY TASK PLANNER ===
-1. Add task
-2. View all tasks
-3. Show priority list
-4. Mark task completed
-5. Show summary
-6. Exit
-Choose 1-6: 6
-Thank you! Goodbye.
+Study in this order:
+- Python exercise | Priority: 6 | Days left: 1
+- CTP slides | Priority: 5 | Days left: 2
+- Calculus revision | Priority: 4 | Days left: 3
+- Physics notes | Priority: 2 | Days left: 10
 
 === STUDENT STUDY TASK PLANNER ===
 1. Add task
 2. View all tasks
 3. Show priority list
-4. Mark task completed
+4. Mark task as done
 5. Show summary
 6. Exit
 Choose 1-6: 4
-1 . Complete Python exercise | CTP | Due: 2026-12-01 | Pending
-2 . Revise calculus chapter | Mathematics | Due: 2026-12-03 | Pending
-3 . Prepare physics notes | Physics | Due: 2026-12-10 | Pending
-4 . Finish digital design worksheet | Digital Design | Due: 2026-12-04 | Done
-5 . Prepare CTP presentation slides | CTP | Due: 2026-12-02 | Pending
-Enter task number to mark completed: 1
-Task marked as completed!
+1 . Python exercise | CTP | Days left: 1 | Difficulty: 3 | Pending
+2 . Calculus revision | Maths | Days left: 3 | Difficulty: 2 | Pending
+3 . Physics notes | Physics | Days left: 10 | Difficulty: 1 | Pending
+4 . CTP slides | CTP | Days left: 2 | Difficulty: 3 | Pending
+Task number to mark as done: 1
+Task marked as done!
 
 === STUDENT STUDY TASK PLANNER ===
 1. Add task
 2. View all tasks
 3. Show priority list
-4. Mark task completed
+4. Mark task as done
 5. Show summary
 6. Exit
 Choose 1-6: 5
-Total tasks: 5
-Completed: 2
+Total tasks: 4
+Done: 1
 Pending: 3
-Pending tasks by subject:
-- Mathematics : 1
-- Physics : 1
-- CTP : 1
+- Maths : 1 pending
+- Physics : 1 pending
+- CTP : 1 pending
 
 === STUDENT STUDY TASK PLANNER ===
 1. Add task
 2. View all tasks
 3. Show priority list
-4. Mark task completed
-5. Show summary
-6. Exit
-Choose 1-6: 6
-Thank you! Goodbye.
-
-=== STUDENT STUDY TASK PLANNER ===
-1. Add task
-2. View all tasks
-3. Show priority list
-4. Mark task completed
-5. Show summary
-6. Exit
-Choose 1-6: 1
-Task name: Lab record
-Subject: CTP
-Deadline (YYYY-MM-DD): 2026-02-30
-Difficulty (1=Easy, 2=Medium, 3=Hard): 2
-Invalid date. Use YYYY-MM-DD, for example 2026-11-25.
-
-=== STUDENT STUDY TASK PLANNER ===
-1. Add task
-2. View all tasks
-3. Show priority list
-4. Mark task completed
+4. Mark task as done
 5. Show summary
 6. Exit
 Choose 1-6: 1
 Task name: 
 Subject: CTP
-Deadline (YYYY-MM-DD): 2026-12-05
-Difficulty (1=Easy, 2=Medium, 3=Hard): 5
 Task name and subject cannot be empty.
 
 === STUDENT STUDY TASK PLANNER ===
 1. Add task
 2. View all tasks
 3. Show priority list
-4. Mark task completed
+4. Mark task as done
 5. Show summary
 6. Exit
-Choose 1-6: 9
-Invalid menu choice. Enter 1 to 6.
+Choose 1-6: 1
+Task name: Lab record
+Subject: CTP
+Days left until deadline (0-365): abc
+That is not a number. Try again.
+Days left until deadline (0-365): 400
+Please enter a number from 0 to 365
+Days left until deadline (0-365): 2
+Difficulty (1 = easy, 2 = medium, 3 = hard): 5
+Please enter a number from 1 to 3
+Difficulty (1 = easy, 2 = medium, 3 = hard): 2
+Task added!
 
 === STUDENT STUDY TASK PLANNER ===
 1. Add task
 2. View all tasks
 3. Show priority list
-4. Mark task completed
+4. Mark task as done
+5. Show summary
+6. Exit
+Choose 1-6: 4
+1 . Python exercise | CTP | Days left: 1 | Difficulty: 3 | Done
+2 . Calculus revision | Maths | Days left: 3 | Difficulty: 2 | Pending
+3 . Physics notes | Physics | Days left: 10 | Difficulty: 1 | Pending
+4 . CTP slides | CTP | Days left: 2 | Difficulty: 3 | Pending
+5 . Lab record | CTP | Days left: 2 | Difficulty: 2 | Pending
+Task number to mark as done: 9
+Please enter a number from 1 to 5
+Task number to mark as done: 2
+Task marked as done!
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task as done
+5. Show summary
+6. Exit
+Choose 1-6: 9
+Invalid choice. Enter a number from 1 to 6.
+
+=== STUDENT STUDY TASK PLANNER ===
+1. Add task
+2. View all tasks
+3. Show priority list
+4. Mark task as done
 5. Show summary
 6. Exit
 Choose 1-6: 6
-Thank you! Goodbye.
+Goodbye! Keep studying.
